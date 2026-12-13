@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>NOVIQ – অনলাইন বইয়ের দোকান</title>
-<meta name="claude:search" content="Bengali online bookstore demo site with book search, category filter and shopping cart. Similar to Bangladeshi online book shops like Rokomari. Navy and orange design, NOVIQ brand.">
+<meta name="claude:search" content="Bengali online bookstore with book search, category filter and shopping cart. Similar to Bangladeshi online book shops like Rokomari. Navy and orange design, NOVIQ brand.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#052354"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -190,7 +190,12 @@ h1,h2,h3,.cover b{font-family:"Tiro Bangla","Noto Serif Bengali",serif;font-weig
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
 .grid .cover,.rkc{transition:transform .25s}
 .grid .cover:hover,.rkc:hover{transform:perspective(700px) rotateY(-14deg) translateY(-4px)}}
-.slide.im{padding:0;min-height:0;display:block;background:#f6ecd8}.slide.im img{display:block;width:100%;height:auto}.sl{align-items:stretch}</style>
+.slide.im{padding:0;min-height:0;display:block;background:#f6ecd8}.slide.im img{display:block;width:100%;height:auto}.sl{align-items:stretch}
+.book .cover{padding-top:46px}
+.rkc{padding-top:30px}
+.cover b{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.cover[data-p="2"]{background-image:linear-gradient(135deg,transparent 0 58%,#ffffff1c 58% 72%,transparent 72%);background-size:auto;background-repeat:repeat;background-position:0 0}
+footer a{color:#fff}footer .wrap{display:grid;gap:6px}.cimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}.cover.hi::after{content:"";position:absolute;inset:0;box-shadow:inset 9px 0 0 #0003;pointer-events:none;border-radius:inherit}.off{z-index:2}</style>
 </head>
 <body>
 <header><div class="wrap">
@@ -226,6 +231,7 @@ h1,h2,h3,.cover b{font-family:"Tiro Bangla","Noto Serif Bengali",serif;font-weig
 <label>ছাড় (%)<input id="f_disc" type="number" min="0" max="90" value="0"></label>
 <label>স্টক<input id="f_stock" type="number" min="0" value="50"></label>
 <label>কভারের রং<input id="f_color" type="color" value="#052354"></label></div>
+<div style="margin-top:10px"><label>বইয়ের কভার ছবি (ঐচ্ছিক)<input id="f_img" type="file" accept="image/*"></label><div id="prevw" class="hide" style="margin-top:8px"><img id="f_prev" alt="কভার প্রিভিউ" style="height:110px;border-radius:4px;vertical-align:middle"> <button type="button" class="btn g" data-act="rmimg">ছবি সরান</button></div></div>
 <label style="margin-top:10px">বিবরণ (ঐচ্ছিক)<textarea id="f_desc" rows="2"></textarea></label>
 <p style="margin:12px 0 0"><button class="btn" data-act="save">সেভ করুন</button> <button class="btn g hide" id="cancel" data-act="cancel">বাতিল</button> <span id="fmsg" class="note"></span></p></div>
 <div class="panel" id="plist"></div></div>
@@ -247,11 +253,12 @@ h1,h2,h3,.cover b{font-family:"Tiro Bangla","Noto Serif Bengali",serif;font-weig
 <label><input type="checkbox" id="s_bkash"> বিকাশ</label>
 <label><input type="checkbox" id="s_nagad"> নগদ</label>
 <label style="margin-top:10px">কুপন (প্রতি লাইনে: কোড:শতাংশ, যেমন NOVIQ10:10)<textarea id="s_coupons" rows="3"></textarea></label>
+<div class="fg" style="margin-top:10px"><label>দোকানের ফোন<input id="s_phone" type="tel"></label><label>ইমেইল<input id="s_email" type="email"></label><label>ঠিকানা<input id="s_addr"></label></div>
 <label style="margin-top:10px">ছবির ব্যানারের পরে টেক্সট স্লাইড (প্রতি লাইনে: শিরোনাম|উপশিরোনাম, সর্বোচ্চ ৬টি)<textarea id="s_slides" rows="4"></textarea></label>
 <p style="margin:12px 0 0"><button class="btn" data-act="saveset">সেটিংস সেভ করুন</button> <span id="smsg" class="note"></span></p></div></div>
 </main>
 
-<footer><div class="wrap">NOVIQ – ডেমো ওয়েবসাইট। পেমেন্ট ম্যানুয়ালি যাচাই করা হয়।</div></footer>
+<footer><div class="wrap"><div id="ftc"></div><div id="ftp"></div><div>© <span id="yr"></span> NOVIQ। সর্বস্বত্ব সংরক্ষিত।</div></div></footer>
 
 <nav class="bnav" aria-label="মেনু"><button data-nav="home" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>হোম</button><button data-nav="cat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>ক্যাটাগরি</button><button data-nav="cart"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>কার্ট<b id="ncnt">০</b></button><button data-nav="wish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.4-9.5 9-9.5 9z"/></svg>উইশলিস্ট</button><button data-nav="acc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>অ্যাকাউন্ট</button></nav>
 <div id="modal" class="modal hide" role="dialog" aria-label="লগইন"><div class="mc"><button class="x" data-act="mclose" aria-label="বন্ধ" style="float:right">×</button>
@@ -285,8 +292,7 @@ var IMGS=["banner-1.jpg","banner-2.jpg","banner-3.jpg"];
 var W=[];try{W=JSON.parse(localStorage.getItem("noviq-wish")||"[]")}catch(e){}
 var pn=function(t){var n=0;for(var i=0;i<t.length;i++)n+=t.charCodeAt(i);return n%3};
 var col=function(c){return /^#[0-9a-f]{6}$/i.test(c)?c:"#052354"};
-var FB=[["পথের পাঁচালী","বিভূতিভূষণ বন্দ্যোপাধ্যায়","উপন্যাস",320,260,"#052354"],["পদ্মা নদীর মাঝি","মানিক বন্দ্যোপাধ্যায়","উপন্যাস",280,224,"#1f4e79"],["লালসালু","সৈয়দ ওয়ালীউল্লাহ","উপন্যাস",200,160,"#7a2e3a"],["গীতাঞ্জলি","রবীন্দ্রনাথ ঠাকুর","কবিতা",250,200,"#8a5a00"],["আবোল তাবোল","সুকুমার রায়","কিশোর",180,144,"#c26a00"],["Atomic Habits","James Clear","ইংরেজি",750,600,"#2d7d6e"]];
-var P=FB.map(function(b,i){return{id:"f"+i,name:b[0],author:b[1],cat:b[2],type:"বই",mrp:b[3],disc:Math.round((b[3]-b[4])/b[3]*100),stock:99,color:b[5],active:true}});
+var P=[];
 var S={sale:0,ship:60,free:500,banner:"৫০০ টাকার বেশি অর্ডারে ডেলিভারি ফ্রি",cod:true,bkash:true,nagad:true,bkashNo:"",nagadNo:"",coupons:"",slides:""};
 var ST={},DB=null,isAdmin=false,cart={},cat="সব",editId=null,O=[],setFilled=false,lastDel=null,coup=null;
 try{var sv=localStorage.getItem("noviq-cart");if(sv)cart=JSON.parse(sv)||{}}catch(e){}
@@ -295,7 +301,7 @@ function price(p){return Math.round(p.mrp*(1-eff(p)/100))}
 function byId(i){return P.filter(function(p){return p.id==i})[0]}
 function coupons(){var m={};String(S.coupons||"").split("\n").forEach(function(l){var a=l.split(":");if(a[0]&&+a[1])m[a[0].trim().toUpperCase()]=+a[1]});return m}
 function drawStore(){
- drawSlides();
+ drawSlides();drawFooter();
  var act=P.filter(function(p){return p.active!==false});
  var cats=["সব"];act.forEach(function(p){if(p.cat&&cats.indexOf(p.cat)<0)cats.push(p.cat)});
  if(cats.indexOf(cat)<0)cat="সব";
@@ -306,7 +312,7 @@ function drawStore(){
  var l=act.filter(function(p){return(cat=="সব"||p.cat==cat)&&(!q||(p.name+" "+p.author).toLowerCase().indexOf(q)>-1)});
  $("title").textContent=cat=="সব"?"সব পণ্য":cat;$("num").textContent=bn(l.length)+"টি পণ্য";
  $("grid").innerHTML=l.length?l.map(function(p){var d=eff(p),out=+p.stock<=0;
-  return'<article class="book"><button class="heart'+(W.indexOf(p.id)>-1?' on':'')+'" data-act="wish" data-id="'+esc(p.id)+'" aria-label="উইশলিস্ট">'+(W.indexOf(p.id)>-1?'♥':'♡')+'</button><div class="cover" data-act="book" data-id="'+esc(p.id)+'" style="background-color:'+col(p.color)+'" data-p="'+pn(String(p.id))+'">'+(d?'<span class="off">'+bn(d)+'% ছাড়</span>':'')+'<b>'+esc(p.name)+'</b><small>'+esc(p.author)+'</small></div><div class="sh"></div><h3><button class="lk" data-act="book" data-id="'+esc(p.id)+'">'+esc(p.name)+'</button></h3><div class="auth">'+esc(p.author)+'</div><div class="price">৳ '+bn(price(p))+(d?'<s>৳ '+bn(p.mrp)+'</s>':'')+'</div><button class="add" data-act="add" data-id="'+esc(p.id)+'"'+(out?' disabled':'')+'>'+(out?'স্টক শেষ':'কার্টে রাখুন')+'</button></article>'}).join(""):'<div class="empty">কোনো পণ্য পাওয়া যায়নি।</div>';
+  return'<article class="book"><button class="heart'+(W.indexOf(p.id)>-1?' on':'')+'" data-act="wish" data-id="'+esc(p.id)+'" aria-label="উইশলিস্ট">'+(W.indexOf(p.id)>-1?'♥':'♡')+'</button><div class="cover'+(safeImg(p.img)?' hi':'')+'" data-act="book" data-id="'+esc(p.id)+'" style="background-color:'+col(p.color)+'" data-p="'+pn(String(p.id))+'">'+(d?'<span class="off">'+bn(d)+'% ছাড়</span>':'')+ci(p)+'</div><div class="sh"></div><h3><button class="lk" data-act="book" data-id="'+esc(p.id)+'">'+esc(p.name)+'</button></h3><div class="auth">'+esc(p.author)+'</div><div class="price">৳ '+bn(price(p))+(d?'<s>৳ '+bn(p.mrp)+'</s>':'')+'</div><button class="add" data-act="add" data-id="'+esc(p.id)+'"'+(out?' disabled':'')+'>'+(out?'স্টক শেষ':'কার্টে রাখুন')+'</button></article>'}).join(""):'<div class="empty">'+(P.length?'কোনো পণ্য পাওয়া যায়নি।':'নতুন বই শীঘ্রই আসছে। একটু পরে আবার দেখুন।')+'</div>';
  drawCart();
 }
 function totals(){var sub=0,n=0;Object.keys(cart).forEach(function(i){var p=byId(i);if(p){sub+=price(p)*cart[i];n+=cart[i]}});
@@ -314,7 +320,7 @@ function totals(){var sub=0,n=0;Object.keys(cart).forEach(function(i){var p=byId
 function drawCart(){
  try{localStorage.setItem("noviq-cart",JSON.stringify(cart))}catch(e){}
  var t=totals(),ids=Object.keys(cart).filter(byId);
- $("cnt").textContent=bn(t.n);$("ncnt").textContent=bn(t.n);
+ $("cnt").textContent=bn(t.n);$("ncnt").textContent=bn(t.n);$("ncnt").hidden=!t.n;
  $("items").innerHTML=ids.length?ids.map(function(i){var p=byId(i);return'<div class="row"><div><b>'+esc(p.name)+'</b><div class="auth">৳ '+bn(price(p))+'</div></div><div class="qty"><button data-act="dec" data-id="'+esc(i)+'" aria-label="কমান">−</button> '+bn(cart[i])+' <button data-act="inc" data-id="'+esc(i)+'" aria-label="বাড়ান">+</button></div></div>'}).join(""):'<p class="auth">কার্ট খালি।</p>';
  $("sum").innerHTML=ids.length?'সাবটোটাল ৳ '+bn(t.sub)+(t.cd?'<br>কুপন ছাড় −৳ '+bn(t.cd):'')+'<br>ডেলিভারি '+(t.ship?'৳ '+bn(t.ship):'ফ্রি')+'<br><b style="color:var(--ink);font-size:18px">মোট ৳ '+bn(t.total)+'</b>':'';
  $("co").classList.toggle("hide",!ids.length);
@@ -333,17 +339,17 @@ function placeOrder(){
  if((pay=="bkash"||pay=="nagad")&&!trx){m.textContent="TrxID দিন।";return}
  if(!ME){show("m_phone");amsg("অর্ডার দিতে আগে লগইন করুন।");return}
  var items=Object.keys(cart).filter(byId).map(function(i){var p=byId(i);return{id:i,name:p.name,qty:cart[i],price:price(p)}});
- var o={uid:ME.id,items:items,sub:t.sub,cd:t.cd,coupon:coup?coup.code:"",ship:t.ship,total:t.total,pay:pay,trx:trx,name:n,phone:ph,addr:ad,status:"নতুন",at:Date.now()};
+ var o={uid:ME.id,items:items,sub:t.sub,cd:t.cd,coupon:coup?coup.code:"",ship:t.ship,total:t.total,pay:pay,trx:trx,name:n,phone:ph,addr:ad,status:"new",at:Date.now()};
  DB.collection("orders").add(o).then(function(){cart={};coup=null;drawCart();$("items").innerHTML='<p><b>অর্ডার নেওয়া হয়েছে।</b> কনফার্ম করতে আমরা ফোন করব।</p>';$("co").classList.add("hide");$("sum").textContent=""}).catch(function(){m.textContent="অর্ডার যায়নি। আবার চেষ্টা করুন।"});
 }
 function fld(id){return $(id).value.trim()}
 function drawAdmin(){drawCust();drawTeam();
  $("plist").innerHTML='<h3>সব পণ্য ('+bn(P.length)+')</h3>'+(P.length?P.map(function(p){return'<div class="li"><div><b>'+esc(p.name)+'</b>'+(p.active===false?'<span class="tag">লুকানো</span>':'')+'<small>'+esc(p.type)+' · '+esc(p.cat)+' · ৳ '+bn(p.mrp)+' · ছাড় '+bn(p.disc||0)+'% · স্টক '+bn(p.stock)+'</small></div><div><button class="btn g" data-act="edit" data-id="'+esc(p.id)+'">এডিট</button> <button class="btn g" data-act="hidep" data-id="'+esc(p.id)+'">'+(p.active===false?'দেখান':'লুকান')+'</button> <button class="btn g" data-act="del" data-id="'+esc(p.id)+'">'+(lastDel==p.id?'নিশ্চিত? মুছুন':'মুছুন')+'</button></div></div>'}).join(""):'<p class="note">কোনো পণ্য নেই। উপরে যোগ করুন।</p>');
  var st=["নতুন","কনফার্ম","পাঠানো হয়েছে","পৌঁছেছে","বাতিল"];
- $("olist").innerHTML='<h3>অর্ডার ('+bn(O.length)+')</h3>'+(O.length?O.map(function(o){return'<div class="li"><div><b>'+esc(o.name)+'</b> · '+esc(o.phone)+'<small>'+esc(o.addr)+'</small><small>'+(o.items||[]).map(function(i){return esc(i.name)+' ×'+bn(i.qty)}).join(", ")+'</small><small>মোট ৳ '+bn(o.total)+' · '+esc(o.pay)+(o.trx?' · TrxID '+esc(o.trx):'')+(o.coupon?' · কুপন '+esc(o.coupon):'')+'</small></div><select data-act="status" data-id="'+esc(o.id)+'" aria-label="স্ট্যাটাস" style="width:auto">'+st.map(function(s){return'<option'+(s==(o.status||'নতুন')?' selected':'')+'>'+s+'</option>'}).join("")+'</select></div>'}).join(""):'<p class="note">এখনো কোনো অর্ডার আসেনি।</p>');
+ $("olist").innerHTML='<h3>অর্ডার ('+bn(O.length)+')</h3>'+(O.length?O.map(function(o){return'<div class="li"><div><b>'+esc(o.name)+'</b> · '+esc(o.phone)+'<small>'+esc(o.addr)+'</small><small>'+(o.items||[]).map(function(i){return esc(i.name)+' ×'+bn(i.qty)}).join(", ")+'</small><small>মোট ৳ '+bn(o.total)+' · '+esc(o.pay)+(o.trx?' · TrxID '+esc(o.trx):'')+(o.coupon?' · কুপন '+esc(o.coupon):'')+'</small></div><select data-act="status" data-id="'+esc(o.id)+'" aria-label="স্ট্যাটাস" style="width:auto">'+st.map(function(s){return'<option'+(s==(o.status&&o.status!='new'?o.status:'নতুন')?' selected':'')+'>'+s+'</option>'}).join("")+'</select></div>'}).join(""):'<p class="note">এখনো কোনো অর্ডার আসেনি।</p>');
 }
-function fillSet(){if(setFilled)return;setFilled=true;["sale","ship","free","bkashNo","nagadNo","coupons","slides"].forEach(function(k){$("s_"+k).value=S[k]==null?"":S[k]});["cod","bkash","nagad"].forEach(function(k){$("s_"+k).checked=!!S[k]})}
-function resetForm(){editId=null;["name","author","cat"].forEach(function(k){$("f_"+k).value=""});$("f_mrp").value="";$("f_disc").value=0;$("f_stock").value=50;$("f_desc").value="";$("fh").textContent="নতুন পণ্য যোগ করুন";$("cancel").classList.add("hide")}
+function fillSet(){if(setFilled)return;setFilled=true;["sale","ship","free","bkashNo","nagadNo","coupons","slides","phone","email","addr"].forEach(function(k){$("s_"+k).value=S[k]==null?"":S[k]});["cod","bkash","nagad"].forEach(function(k){$("s_"+k).checked=!!S[k]})}
+function resetForm(){editId=null;["name","author","cat"].forEach(function(k){$("f_"+k).value=""});$("f_mrp").value="";$("f_disc").value=0;$("f_stock").value=50;$("f_desc").value="";curImg="";prev();$("f_img").value="";$("fh").textContent="নতুন পণ্য যোগ করুন";$("cancel").classList.add("hide")}
 function tab(t){["prod","ord","cust","team","set"].forEach(function(k){$("t_"+k).classList.toggle("hide",k!=t)});document.querySelectorAll(".tab").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.id==t)});if(t=="set")fillSet()}
 function route(){var a=isAdmin&&location.hash=="#admin";$("admin").classList.toggle("hide",!a);$("store").classList.toggle("hide",a);if(a)tab(["prod","ord","cust","team","set"].filter(tabOk)[0])}
 document.addEventListener("click",function(e){
@@ -358,16 +364,16 @@ document.addEventListener("click",function(e){
  else if(a=="admin")location.hash="#admin";else if(a=="store")location.hash="";
  else if(a=="tab")tab(id);
  else if(a=="cancel")resetForm();
- else if(a=="edit"){var p=byId(id);editId=id;$("f_name").value=p.name;$("f_author").value=p.author||"";$("f_cat").value=p.cat||"";$("f_type").value=p.type||"বই";$("f_mrp").value=p.mrp;$("f_disc").value=p.disc||0;$("f_stock").value=p.stock;$("f_color").value=col(p.color);$("f_desc").value=p.desc||"";$("fh").textContent="পণ্য এডিট করুন";$("cancel").classList.remove("hide");scrollTo(0,0)}
+ else if(a=="edit"){var p=byId(id);editId=id;$("f_name").value=p.name;$("f_author").value=p.author||"";$("f_cat").value=p.cat||"";$("f_type").value=p.type||"বই";$("f_mrp").value=p.mrp;$("f_disc").value=p.disc||0;$("f_stock").value=p.stock;$("f_color").value=col(p.color);$("f_desc").value=p.desc||"";curImg=p.img||"";prev();$("fh").textContent="পণ্য এডিট করুন";$("cancel").classList.remove("hide");scrollTo(0,0)}
  else if(a=="save"){
-  var d={name:fld("f_name"),author:fld("f_author"),cat:fld("f_cat"),type:$("f_type").value,mrp:+$("f_mrp").value,disc:+$("f_disc").value||0,stock:+$("f_stock").value||0,color:$("f_color").value,desc:fld("f_desc")};
+  var d={name:fld("f_name"),author:fld("f_author"),cat:fld("f_cat"),type:$("f_type").value,mrp:+$("f_mrp").value,disc:+$("f_disc").value||0,stock:+$("f_stock").value||0,color:$("f_color").value,desc:fld("f_desc"),img:curImg||""};
   if(!d.name||!d.cat||!(d.mrp>0)){$("fmsg").textContent="নাম, ক্যাটাগরি আর দাম দিন।";return}
   var r=editId?DB.doc("products/"+editId).update(d):DB.collection("products").add(Object.assign({active:true,at:Date.now()},d));
   r.then(function(){$("fmsg").textContent="সেভ হয়েছে।";resetForm()}).catch(function(){$("fmsg").textContent="সেভ হয়নি।"})}
  else if(a=="hidep"){var q=byId(id);DB.doc("products/"+id).update({active:q.active===false})}
  else if(a=="del"){if(lastDel==id){DB.doc("products/"+id).delete();lastDel=null}else{lastDel=id;drawAdmin()}}
  else if(a=="saveset"){
-  var s={sale:+$("s_sale").value||0,ship:+$("s_ship").value||0,free:+$("s_free").value||0,bkashNo:fld("s_bkashNo"),nagadNo:fld("s_nagadNo"),coupons:$("s_coupons").value,slides:$("s_slides").value,cod:$("s_cod").checked,bkash:$("s_bkash").checked,nagad:$("s_nagad").checked};
+  var s={sale:+$("s_sale").value||0,ship:+$("s_ship").value||0,free:+$("s_free").value||0,bkashNo:fld("s_bkashNo"),nagadNo:fld("s_nagadNo"),coupons:$("s_coupons").value,slides:$("s_slides").value,phone:fld("s_phone"),email:fld("s_email"),addr:fld("s_addr"),cod:$("s_cod").checked,bkash:$("s_bkash").checked,nagad:$("s_nagad").checked};
   DB.doc("settings/store").set(s).then(function(){$("smsg").textContent="সেভ হয়েছে। দোকানে লাইভ আপডেট হয়েছে।"}).catch(function(){$("smsg").textContent="সেভ হয়নি।"})}
 });
 document.addEventListener("change",function(e){var b=e.target;
@@ -414,7 +420,7 @@ function drawTeam(){
 }
 function drawAcct(){
  $("acname").textContent=ME.name;$("acinfo").textContent=(ME.phone||"")+" · "+(ME.email||"");
- $("myo").innerHTML=MYO.length?MYO.map(function(o){return'<div class="li"><div>'+(o.items||[]).map(function(i){return esc(i.name)+' ×'+bn(i.qty)}).join(", ")+'<small>৳ '+bn(o.total)+' · '+esc(o.status||"নতুন")+'</small></div></div>'}).join(""):'<p class="note">এখনো কোনো অর্ডার নেই।</p>';
+ $("myo").innerHTML=MYO.length?MYO.map(function(o){return'<div class="li"><div>'+(o.items||[]).map(function(i){return esc(i.name)+' ×'+bn(i.qty)}).join(", ")+'<small>৳ '+bn(o.total)+' · '+esc(!o.status||o.status=="new"?"নতুন":o.status)+'</small></div></div>'}).join(""):'<p class="note">এখনো কোনো অর্ডার নেই।</p>';
 }
 function startData(){
  var uid=ME.id;
@@ -478,7 +484,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0)navigator.
 function saveW(){try{localStorage.setItem("noviq-wish",JSON.stringify(W))}catch(e){}if(ME&&DB)DB.doc("users/"+ME.id).update({wish:W}).catch(function(){})}
 function drawBook(id){var p=byId(id);if(!p)return;var d=eff(p),out=+p.stock<=0,w=W.indexOf(id)>-1;
  var sim=P.filter(function(x){return x.id!=id&&x.cat==p.cat&&x.active!==false}).slice(0,4);
- $("bk").innerHTML='<div class="cover bigc" data-p="'+pn(String(id))+'" style="background-color:'+col(p.color)+'"><b>'+esc(p.name)+'</b><small>'+esc(p.author)+'</small></div><h3 style="margin-top:12px">'+esc(p.name)+'</h3><div class="auth">'+esc(p.author)+' · '+esc(p.cat)+'</div><div class="price">৳ '+bn(price(p))+(d?'<s>৳ '+bn(p.mrp)+'</s> <span class="tag">'+bn(d)+'% ছাড়</span>':'')+'</div><p class="note">'+(out?'স্টক শেষ':(+p.stock<=5?'মাত্র '+bn(p.stock)+'টি আছে':'স্টকে আছে'))+'</p>'+(p.desc?'<p>'+esc(p.desc)+'</p>':'')+'<p><button class="btn o" data-act="add" data-id="'+esc(id)+'"'+(out?' disabled':'')+'>কার্টে রাখুন</button> <button class="btn g" data-act="wish" data-id="'+esc(id)+'">'+(w?'♥ উইশলিস্টে আছে':'♡ উইশলিস্টে রাখুন')+'</button></p>'+(sim.length?'<h3 style="font-size:16px">একই ক্যাটাগরির আরও বই</h3><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">'+sim.map(function(x){return'<button class="chip" data-act="book" data-id="'+esc(x.id)+'">'+esc(x.name)+'</button>'}).join("")+'</div>':'');
+ $("bk").innerHTML='<div class="cover bigc'+(safeImg(p.img)?' hi':'')+'" data-p="'+pn(String(id))+'" style="background-color:'+col(p.color)+'">'+ci(p)+'</div><h3 style="margin-top:12px">'+esc(p.name)+'</h3><div class="auth">'+esc(p.author)+' · '+esc(p.cat)+'</div><div class="price">৳ '+bn(price(p))+(d?'<s>৳ '+bn(p.mrp)+'</s> <span class="tag">'+bn(d)+'% ছাড়</span>':'')+'</div><p class="note">'+(out?'স্টক শেষ':(+p.stock<=5?'মাত্র '+bn(p.stock)+'টি আছে':'স্টকে আছে'))+'</p>'+(p.desc?'<p>'+esc(p.desc)+'</p>':'')+'<p><button class="btn o" data-act="add" data-id="'+esc(id)+'"'+(out?' disabled':'')+'>কার্টে রাখুন</button> <button class="btn g" data-act="wish" data-id="'+esc(id)+'">'+(w?'♥ উইশলিস্টে আছে':'♡ উইশলিস্টে রাখুন')+'</button></p>'+(sim.length?'<h3 style="font-size:16px">একই ক্যাটাগরির আরও বই</h3><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">'+sim.map(function(x){return'<button class="chip" data-act="book" data-id="'+esc(x.id)+'">'+esc(x.name)+'</button>'}).join("")+'</div>':'');
  show("m_book")}
 function drawWish(){var l=W.map(byId).filter(Boolean);
  $("wl").innerHTML=l.length?l.map(function(p){return'<div class="li"><div><button class="lk" data-act="book" data-id="'+esc(p.id)+'"><b>'+esc(p.name)+'</b></button><small>৳ '+bn(price(p))+'</small></div><div><button class="btn g" data-act="add" data-id="'+esc(p.id)+'">কার্টে</button> <button class="x" data-act="wish" data-id="'+esc(p.id)+'" aria-label="সরান">×</button></div></div>'}).join(""):'<p class="note">উইশলিস্ট খালি। বইয়ের ♡ চাপুন।</p>'}
@@ -506,8 +512,27 @@ function drawTiles(cats,act){
 function drawRank(act){
  var l=act.filter(function(p){return eff(p)>0&&+p.stock>0}).sort(function(a,b){return eff(b)-eff(a)}).slice(0,6);
  $("rkw").classList.toggle("hide",!l.length);
- setHtml("rank",l.map(function(p,i){return'<div class="rk"><span class="no" aria-hidden="true">'+bn(i+1)+'</span><div class="cover rkc" data-act="book" data-id="'+esc(p.id)+'" data-p="'+pn(String(p.id))+'" style="background-color:'+col(p.color)+'"><span class="off">'+bn(eff(p))+'%</span><b>'+esc(p.name)+'</b></div><div class="rkp">৳ '+bn(price(p))+'</div></div>'}).join(""));
+ setHtml("rank",l.map(function(p,i){return'<div class="rk"><span class="no" aria-hidden="true">'+bn(i+1)+'</span><div class="cover rkc'+(safeImg(p.img)?' hi':'')+'" data-act="book" data-id="'+esc(p.id)+'" data-p="'+pn(String(p.id))+'" style="background-color:'+col(p.color)+'"><span class="off">'+bn(eff(p))+'%</span>'+ci(p,1)+'</div><div class="rkp">৳ '+bn(price(p))+'</div></div>'}).join(""));
 }
+
+function drawFooter(){
+ var c=[];if(S.phone)c.push('<a href="tel:'+esc(String(S.phone).replace(/[^\d+]/g,""))+'">'+esc(S.phone)+'</a>');if(S.email)c.push('<a href="mailto:'+esc(S.email)+'">'+esc(S.email)+'</a>');if(S.addr)c.push(esc(S.addr));
+ $("ftc").innerHTML=c.join(" · ");
+ var pm=[];if(S.cod)pm.push("ক্যাশ অন ডেলিভারি");if(S.bkash)pm.push("বিকাশ");if(S.nagad)pm.push("নগদ");
+ $("ftp").textContent=pm.length?"পেমেন্ট: "+pm.join(" · "):"";
+ $("yr").textContent=new Date().getFullYear().toLocaleString("bn-BD",{useGrouping:false});
+}
+
+/* ===== book cover image upload ===== */
+var curImg="";
+function safeImg(u){return typeof u=="string"&&/^(data:image\/(jpeg|png|webp);base64,|https:\/\/)/.test(u)?u:""}
+function ci(p,r){var u=safeImg(p.img);return u?'<img class="cimg" src="'+esc(u)+'" alt="'+esc(p.name)+'" loading="lazy">':'<b>'+esc(p.name)+'</b>'+(r?'':'<small>'+esc(p.author)+'</small>')}
+function prev(){var e=$("f_prev");$("prevw").classList.toggle("hide",!curImg);if(curImg)e.src=curImg;else e.removeAttribute("src")}
+$("f_img").addEventListener("change",function(){var f=this.files[0];if(!f)return;var r=new FileReader();
+ r.onload=function(){var im=new Image();
+  im.onload=function(){var w=Math.min(420,im.width),h=Math.round(im.height*w/im.width),c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);curImg=c.toDataURL("image/jpeg",.8);prev();$("fmsg").textContent="ছবি ঠিক আছে ("+bn(Math.round(curImg.length*.75/1024))+" KB)। এবার সেভ করুন।"};
+  im.onerror=function(){$("fmsg").textContent="ছবিটি পড়া যায়নি।"};im.src=r.result};r.readAsDataURL(f)});
+document.addEventListener("click",function(e){var b=e.target.closest("[data-act=rmimg]");if(b){curImg="";$("f_img").value="";prev()}});
 </script>
 </body>
 </html>
