@@ -387,8 +387,8 @@ window.addEventListener("hashchange",route);
 document.addEventListener("keydown",function(e){if(e.key=="Escape")closeCart()});
 drawStore();
 /* ===== Firebase: login, roles, live data ===== */
-var CFG={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",projectId:"YOUR_PROJECT",appId:"YOUR_APP_ID"};
-var LIVE=CFG.apiKey.indexOf("YOUR")<0,ME=null,AUTHU=null,CONF=null,RV=null,MYO=[],CU=[],started={};
+var CFG={apiKey:"AIzaSyDbxv81QA9pd6JvXLy0vnhEQARCKzgkTnE",authDomain:"noviq-5b88e.firebaseapp.com",projectId:"noviq-5b88e",storageBucket:"noviq-5b88e.firebasestorage.app",messagingSenderId:"689533017973",appId:"1:689533017973:web:04c1ed8de5f47506763d3c"};
+var LIVE=CFG.apiKey.indexOf("YOUR")<0&&typeof firebase!="undefined",ME=null,AUTHU=null,CONF=null,RV=null,MYO=[],CU=[],started={};
 function can(p){return !!ME&&(ME.role=="admin"||(ME.role=="staff"&&!!(ME.perms&&ME.perms[p])))}
 var TP={prod:"products",ord:"orders",cust:"customers",set:"settings"};
 function tabOk(t){return t=="team"?!!ME&&ME.role=="admin":can(TP[t])}
@@ -434,7 +434,7 @@ document.addEventListener("click",function(e){
  else if(a=="acct"){drawAcct();show("m_acct")}
  else if(a=="mclose")$("modal").classList.add("hide");
  else if(a=="sendotp"){
-  if(!LIVE){amsg("আগে Firebase সেটআপ করুন (README দেখুন)।");return}
+  if(!LIVE){amsg("লগইন চালু করতে সাইটটি GitHub-এর ওয়েব লিংকে খুলুন।");return}
   var n=phn($("a_phone").value);if(n.length!=14){amsg("সঠিক মোবাইল নম্বর দিন, যেমন 017XXXXXXXX");return}
   amsg("OTP পাঠানো হচ্ছে...");
   if(!RV)RV=new firebase.auth.RecaptchaVerifier("rc",{size:"invisible"});
